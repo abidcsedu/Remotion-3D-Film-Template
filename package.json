@@ -1,0 +1,30 @@
+{
+  "name": "remotion-3d-film",
+  "version": "1.0.0",
+  "description": "A procedural 3D film with a synthesized soundtrack: Remotion + Three.js for the picture, Python for the score",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "setup": "python3 -m venv .venv && .venv/bin/pip install -q -r requirements.txt && npm run audio",
+    "audio": ".venv/bin/python audio/score.py",
+    "dev": "remotion studio",
+    "still": "remotion still Film out/still.png --frame=300",
+    "render": "remotion render Film out/film.mp4",
+    "build": "npm run audio && npm run render",
+    "lint": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.551",
+    "@remotion/media": "4.0.551",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.551",
+    "three": "0.188.0"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@types/three": "0.188.0",
+    "typescript": "7.1.2"
+  }
+}
