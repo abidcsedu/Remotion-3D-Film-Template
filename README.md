@@ -1,5 +1,7 @@
 # 🎬 Remotion 3D Film Template
 
+[![CI](https://github.com/abidcsedu/Remotion-3D-Film-Template/actions/workflows/ci.yml/badge.svg)](https://github.com/abidcsedu/Remotion-3D-Film-Template/actions/workflows/ci.yml)
+
 A starting point for **procedurally generated 3D films with a synthesized soundtrack**. The picture is built with **Three.js** inside **Remotion**. The music is computed in **Python** with NumPy and SciPy. There are no models, textures, samples or stock footage: every pixel and every sound is generated from code.
 
 The template ships with a 12-second example film, **PULSE**, that shows every moving part working together.

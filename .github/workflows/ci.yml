@@ -1,0 +1,34 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Render the score and sync.json
+        run: |
+          pip install -r requirements.txt
+          python audio/score.py
+          test -s public/score.wav
+          python -c "import json; d = json.load(open('src/sync.json')); assert d['duration'] > 0 and d['events']"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Type-check the picture
+        run: |
+          npm ci
+          npm run lint
